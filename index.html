@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="OUERGHA — Premium streetwear.">
+  <title>OUERGHA — Premium Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#">OUERGHA<span>®</span></a>
+    <nav><a href="#collection" data-i18n="collection">Collection</a><a href="#about" data-i18n="about">À propos</a></nav>
+    <div class="actions"><button id="languageBtn" class="text-button">العربية</button><button id="cartBtn" class="cart-button">Panier <span id="cartCount">0</span></button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">MOROCCAN STREETWEAR · EST. 2026</p><h1 data-i18n="heroTitle">L’attitude<br><em>sans compromis.</em></h1><p class="hero-sub" data-i18n="heroSub">Des pièces pensées pour se démarquer. Découvrez l’univers OUERGHA.</p><a class="primary-link" href="#collection" data-i18n="discover">Découvrir la collection <span>↗</span></a></div>
+      <div class="hero-art"><div class="art-ring"></div><div class="art-type">O<br>U<br>E<br>R<br>G<br>H<br>A</div><span class="art-caption">WEAR YOUR STORY</span></div>
+      <div class="hero-index">01 / OUERGHA — NEW ERA</div>
+    </section>
+    <section class="collection section" id="collection">
+      <div class="section-head"><div><p class="eyebrow">THE DROP</p><h2 data-i18n="collectionTitle">La collection</h2></div><p data-i18n="collectionSub">Essentiels streetwear. Identité forte.</p></div>
+      <div id="products" class="product-grid"><p class="empty-state">Chargement des pièces…</p></div>
+    </section>
+    <section class="manifesto" id="about"><p class="eyebrow">OUERGHA®</p><h2 data-i18n="manifesto">Pas juste un vêtement.<br>Une identité.</h2><p data-i18n="manifestoSub">Créé au Maroc. Porté avec caractère.</p></section>
+  </main>
+  <footer><a class="wordmark" href="#">OUERGHA<span>®</span></a><p>© 2026 OUERGHA. ALL RIGHTS RESERVED.</p><a href="mailto:contact@ouergha.com">CONTACT</a></footer>
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true"><div class="panel-head"><h2 data-i18n="yourCart">Votre panier</h2><button id="closeCart" class="close-button" aria-label="Fermer">×</button></div><div id="cartItems"></div><div class="cart-total"><span data-i18n="total">Total</span><strong id="cartTotal">0 DH</strong></div><form id="checkoutForm" class="checkout-form"><h3 data-i18n="deliveryDetails">Informations de livraison</h3><input name="first_name" placeholder="Prénom" required><input name="last_name" placeholder="Nom" required><input name="phone" placeholder="Téléphone" type="tel" required><input name="city" placeholder="Ville" required><textarea name="address" placeholder="Adresse complète" required></textarea><button class="primary-button" type="submit" data-i18n="placeOrder">Commander — paiement à la livraison</button><p id="checkoutMessage" class="form-message"></p></form></aside>
+  <div id="overlay" class="overlay"></div>
+  <section id="adminPanel" class="admin-panel"><div class="panel-head"><h2>OUERGHA / ADMIN</h2><button id="closeAdmin" class="close-button">×</button></div><div id="adminContent"><form id="adminLogin" class="checkout-form"><p>Connexion réservée à l’administration.</p><input name="email" type="email" placeholder="Email administrateur" required><input name="password" type="password" placeholder="Mot de passe" required><button class="primary-button">Se connecter</button><p id="adminMessage" class="form-message"></p></form></div></section>
+  <button id="adminOpen" class="admin-shortcut" aria-label="Administration">⚙</button>
+</body>
+</html>
