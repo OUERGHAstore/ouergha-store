@@ -9,7 +9,7 @@ A responsive French / Arabic streetwear shop for the OUERGHA brand. The live sto
 - Shopping cart and Cash on Delivery checkout
 - Server-side Supabase RPC for order creation and stock deduction
 - Admin sign-in using Supabase Auth and the `admin_users` allow-list
-- Admin product creation, visibility controls, deletion, stock setup, and order status updates
+- Dedicated `admin.html` page with admin sign-in, product creation, visibility controls, deletion, stock setup, and order status updates
 
 ## Required setup before testing orders
 
