@@ -27,7 +27,9 @@ declare
   chosen_size text;
   order_total numeric(10,2):=0;
 begin
-  if jsonb_typeof(customer)<>'object' or jsonb_typeof(items)<>'array'
+  if customer is null or items is null
+     or jsonb_typeof(customer) is distinct from 'object'
+     or jsonb_typeof(items) is distinct from 'array'
      or jsonb_array_length(items)=0 or jsonb_array_length(items)>30 then
     raise exception 'Invalid order';
   end if;
