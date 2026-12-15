@@ -1,37 +1,33 @@
 # OUERGHA — Premium Streetwear
 
-A bilingual French / Arabic storefront foundation for the OUERGHA clothing brand.
+A responsive French / Arabic streetwear shop for the OUERGHA brand. The live storefront is the static site in `index.html`, styled by `styles.css` and powered by `app.js`.
 
-## Included
-- Responsive black-and-cream streetwear storefront
-- French / Arabic language switch
-- Product listing from Supabase
-- Cart and cash-on-delivery order submission
-- Supabase database schema with row-level security
-- Admin sign-in based on Supabase Auth and an allow-listed `admin_users` table
+## Included in the repository
+- Black / cream streetwear storefront with French and Arabic language switch
+- Product cards populated from Supabase
+- Product size selector (XS, S, M, L, XL, XXL)
+- Shopping cart and Cash on Delivery checkout
+- Server-side Supabase RPC for order creation and stock deduction
+- Admin sign-in using Supabase Auth and the `admin_users` allow-list
+- Admin product creation, visibility controls, deletion, stock setup, and order status updates
 
-## Important security notes
-- Never put an admin password, Supabase service-role key, or private API key in `app.js`.
-- The requested short password `212121` is not suitable for a public store. Use a unique, strong password in Supabase Auth instead.
-- Do not add customer data to screenshots, public issues, or public commits.
-- This is a foundation, not a production-ready shop yet. Inventory by size, image uploads, delivery pricing, customer order tracking, reviews, promo codes, and full admin product/order management still need to be completed and tested.
+## Required setup before testing orders
 
-## Setup
 1. Create a Supabase project.
-2. Open SQL Editor and run `supabase/schema.sql`.
-3. Create an administrator user in Supabase Authentication using a private email and a strong password.
-4. Copy that user's UUID and add it to the allow-list:
-   `insert into public.admin_users (user_id) values ('YOUR_AUTH_USER_UUID');`
-5. Put the Supabase project URL and anon/public key into the two configuration constants at the top of `app.js`. The anon key is intended for browser use; RLS policies protect the database.
-6. Deploy this repository as a static site with Vercel or another static host. Set the output/root directory to the repository root.
+2. In Supabase SQL Editor, run `supabase/schema.sql`.
+3. Then run `supabase/migrations/002_sizes_stock_checkout.sql`.
+4. In Supabase Authentication, create the store owner's user with a private email and a strong unique password.
+5. Copy that user's UUID and allow-list it:
+   ```sql
+   insert into public.admin_users (user_id) values ('YOUR_AUTH_USER_UUID');
+   ```
+6. In `app.js`, replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY` with the project's Project URL and anon/public key.
+7. Deploy as a static site. On Vercel choose **Other** / no framework and set the output directory to the repository root. Do not configure a Next.js build for this static storefront.
 
-## Local preview
-Open `index.html` with a local static server. Supabase features remain disabled until the project URL and anon key are configured.
-
-## Next milestones
-- Add per-size stock and size selection
-- Add secure admin product creation/editing and image storage
-- Add order management and delivery-fee configuration
-- Add privacy-safe order tracking via a server-verified phone/order reference
-- Add verified reviews and promotional codes
-- Test RLS policies and order flows before accepting real orders
+## Important security and launch notes
+- Never put a Supabase service-role key, admin password, or private API key in `app.js`.
+- The short password `212121` is not safe for a public admin account. Use a strong password in Supabase Auth instead.
+- The browser anon key is designed to be public; database Row Level Security and the admin allow-list must remain enabled.
+- Test product visibility, stock deduction, admin permissions, and checkout before accepting real customer orders.
+- Customer phone/address details are private. Do not share them in public issues or screenshots.
+- Delivery fees, order tracking, image uploads, verified reviews, promo codes, and full editing of existing products are not included yet.
