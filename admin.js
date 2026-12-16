@@ -5,6 +5,14 @@ const db=window.supabase&&SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.inc
 const sizes=["XS","S","M","L","XL","XXL"],$=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return new Intl.NumberFormat("fr-MA",{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(v||0)}
+$("forgotPassword").addEventListener("click",async e=>{
+ e.preventDefault();const email=$("adminLogin").elements.email.value.trim(),msg=$("adminMessage");
+ if(!email){msg.textContent="Saisissez d'abord votre adresse email.";return}
+ if(!db){msg.textContent="Supabase n'est pas configuré.";return}
+ msg.textContent="Envoi du lien de réinitialisation…";
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/reset-password.html"});
+ msg.textContent=error?"Envoi impossible : "+error.message:"Lien demandé. Vérifiez votre boîte mail et vos courriers indésirables.";
+});
 $("adminLogin").addEventListener("submit",async e=>{
  e.preventDefault();const f=new FormData(e.currentTarget),msg=$("adminMessage");
  if(!db){msg.textContent="Configurez Supabase dans admin.js et app.js.";return}
