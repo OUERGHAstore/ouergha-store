@@ -1,6 +1,6 @@
 // OUERGHA private admin dashboard. Only the public Supabase anon key belongs here.
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL="https://iukrrhjaluwevjdmpsan.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_3TyONO8Zzq7cS_7y_p8DNg_qV-3L6cV";
 const db=window.supabase&&SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const sizes=["XS","S","M","L","XL","XXL"],$=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
